@@ -496,19 +496,19 @@ footer b{color:var(--hero-fg)}
     <div class="head">
       <p class="eyebrow">Registration</p>
       <h2 id="reg-h">Register early and save</h2>
-      <p class="lede">Fees are in Canadian dollars. The rate you pay depends on when you register. The current rate is highlighted.</p>
+      <p class="lede"><b>All fees are in Canadian dollars (CAD).</b> The rate you pay depends on when you register. The current rate is highlighted.</p>
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th scope="col">Rate</th><th scope="col">Standard</th><th scope="col">Student</th><th scope="col">Companion</th></tr></thead>
+        <thead><tr><th scope="col">Rate (CAD)</th><th scope="col">Standard</th><th scope="col">Student</th><th scope="col">Online</th><th scope="col">Companion</th></tr></thead>
         <tbody id="fees"></tbody>
       </table>
     </div>
     <div class="reg-notes">
-      <div class="card"><h3>Every registration includes</h3><p>Breakfasts, coffee breaks and lunches on both days.</p></div>
+      <div class="card"><h3>Every in-person registration includes</h3><p>Breakfasts, coffee breaks and lunches on both days.</p></div>
       <div class="card"><h3>Conference banquet</h3><p>Included with Early Bird, Regular and Late rates, with a bus to and from Sprucewood Shores Estate Winery, 7258 Essex County Rd 50, Amherstburg, ON.</p></div>
       <div class="card"><h3>Companion package</h3><p>Adds an extra banquet ticket for a guest. Not available at the Last Minute rate.</p></div>
-      <div class="card"><h3>Presenting online</h3><p>Authors in the <a href="#online">online technical sessions</a> present through Microsoft Teams. Registration details for online presenters will be announced here.</p></div>
+      <div class="card"><h3>Online rate</h3><p>For authors presenting in the <a href="#online">online technical sessions</a> through Microsoft Teams. It covers the online sessions only, without meals or the banquet.</p></div>
     </div>
     <p style="margin-top:1.75rem"><a class="btn btn-accent" href="https://www.uwindsor.ca/engineering/research/495/turbulence-and-energy-lab-annual-conference" target="_blank" rel="noopener">Go to the registration form</a></p>
   </div>
@@ -589,8 +589,10 @@ footer b{color:var(--hero-fg)}
         <ul>
           <li>Choose <b>Online (Microsoft Teams)</b> under “How will you present?” in the <a href="#submit-form">submission form</a>.</li>
           <li>We’ll email you the Teams link and your time slot before the conference.</li>
-          <li>Session dates and times: <span class="tba">to be announced</span></li>
-          <li>Registration for online presenters: <span class="tba">to be announced</span></li>
+          <li><b>When:</b> Day 2, June 18, 2027, Eastern Time (Toronto, UTC−4).</li>
+          <li><b>Registration:</b> use the Online rate, from CA$295. All fees are in Canadian dollars. <a href="#registration">See the fees</a>.</li>
+          <li>Full papers presented online are reviewed for the Springer proceedings, the same as in-person papers.</li>
+          <li>Online presentations are not eligible for the student awards.</li>
         </ul>
       </div>
     </div>
@@ -651,7 +653,7 @@ footer b{color:var(--hero-fg)}
         <legend>How will you present?</legend>
         <div class="choice-row">
           <label class="choice"><input type="radio" name="mode" id="mode-person" value="In person" checked><span><b>In person</b><small>At the University of Windsor</small></span></label>
-          <label class="choice"><input type="radio" name="mode" id="mode-online" value="Online (Microsoft Teams)"><span><b>Online (Microsoft Teams)</b><small>In an online technical session</small></span></label>
+          <label class="choice"><input type="radio" name="mode" id="mode-online" value="Online (Microsoft Teams)"><span><b>Online (Microsoft Teams)</b><small>June 18, Eastern Time · not eligible for student awards</small></span></label>
         </div>
       </fieldset>
       <div class="f-grid">
@@ -669,7 +671,7 @@ footer b{color:var(--hero-fg)}
         <div class="f full"><label for="f-abstract">Abstract</label><textarea id="f-abstract" name="abstract" rows="7" required></textarea><span class="hint" id="wc">0 / 300 words</span></div>
         <div class="f full"><label for="f-file">File <span class="opt" id="file-opt">optional for abstracts</span></label>
           <label class="drop" id="drop"><input id="f-file" name="file" type="file" accept=".pdf,.doc,.docx"><span id="drop-text"><b>Choose a file</b> or drag it here</span></label></div>
-        <div class="f full check"><input type="checkbox" id="f-student" name="student" value="yes"><label for="f-student">The presenting author is a student, and I’d like to be considered for a student award.</label></div>
+        <div class="f full check"><input type="checkbox" id="f-student" name="student" value="yes"><label for="f-student">The presenting author is a student, and I’d like to be considered for a student award. <span class="opt">In-person presenters only.</span></label></div>
         <div class="f full check"><input type="checkbox" id="f-agree" name="agree" required><label for="f-agree">I confirm that all authors have approved this submission, and that the presenting author will attend the conference, in person or online.</label></div>
         <div class="hp" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
       </div>
@@ -848,11 +850,11 @@ footer b{color:var(--hero-fg)}
     ["2027-06-17","Conference: oral presentations (June 17–18)",1],
     ["2027-06-18","Selection for Springer proceedings"]
   ];
-  var FEES=[ // [name, label, deadline (last day), std, stu, comp]
-    ["Early Bird","until March 11, 2027","2027-03-11",395,355,515],
-    ["Regular","until April 9, 2027","2027-04-09",420,380,550],
-    ["Late","until May 6, 2027","2027-05-06",450,410,590],
-    ["Last Minute","May 7 – June 18, 2027","2027-06-18",500,410,null]
+  var FEES=[ // [name, label, deadline (last day), std, stu, comp, online]
+    ["Early Bird","until March 11, 2027","2027-03-11",395,355,515,295],
+    ["Regular","until April 9, 2027","2027-04-09",420,380,550,320],
+    ["Late","until May 6, 2027","2027-05-06",450,410,590,340],
+    ["Last Minute","May 7 – June 18, 2027","2027-06-18",500,410,null,340]
   ];
   var PAST=[
     [2018,"1st","The Energy Mix for Sustaining Our Future","The state of the art across energy and engineering systems.","https://link.springer.com/book/10.1007/978-3-030-00105-6"],
@@ -891,7 +893,7 @@ footer b{color:var(--hero-fg)}
   function money(v){return v==null?'<span title="Not available">—</span>':"$"+v;}
   FEES.forEach(function(f,i){
     var c=i===cur?"current":(cur<0||i<cur?"closed":"");
-    fb+='<tr class="'+c+'"><th scope="row">'+f[0]+(i===cur?' <span class="pill next">Current</span>':'')+'<small>'+f[1]+'</small></th><td class="num">'+money(f[3])+'</td><td class="num">'+money(f[4])+'</td><td class="num">'+money(f[5])+'</td></tr>';
+    fb+='<tr class="'+c+'"><th scope="row">'+f[0]+(i===cur?' <span class="pill next">Current</span>':'')+'<small>'+f[1]+'</small></th><td class="num">'+money(f[3])+'</td><td class="num">'+money(f[4])+'</td><td class="num">'+money(f[6])+'</td><td class="num">'+money(f[5])+'</td></tr>';
   });
   document.getElementById("fees").innerHTML=fb;
 
@@ -987,7 +989,9 @@ footer b{color:var(--hero-fg)}
         fail("We couldn’t send your submission. Please try again in a minute. If it keeps failing, email it to TELab@uwindsor.ca.");
       }).then(function(){btn.disabled=false;btn.textContent="Submit";});
     });
-    document.getElementById("f-again").addEventListener("click",function(){form.reset();showFile();words();syncType();[].forEach.call(form.children,function(c){c.hidden=(c===done||c===err);});msWrap.hidden=type()!=="Revised manuscript";});
+    function syncMode(){var on=document.getElementById("mode-online").checked,st=document.getElementById("f-student");st.disabled=on;if(on)st.checked=false;st.parentNode.style.opacity=on?.5:"";}
+    [].forEach.call(form.querySelectorAll('input[name="mode"]'),function(r){r.addEventListener("change",syncMode);});
+    document.getElementById("f-again").addEventListener("click",function(){form.reset();syncMode();showFile();words();syncType();[].forEach.call(form.children,function(c){c.hidden=(c===done||c===err);});msWrap.hidden=type()!=="Revised manuscript";});
   }
   // hero video: respect reduced motion
   var hv=document.getElementById("heroVideo");
