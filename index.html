@@ -188,6 +188,15 @@ tr.closed td.num{text-decoration:line-through}
 .panel ul{margin:0;padding-left:1.2rem;display:grid;gap:.5rem;max-width:72ch}
 .panel .grid-2{margin-top:1rem}
 .callout{border-left:4px solid var(--sun);background:var(--surface);padding:1rem 1.25rem;border-radius:0 10px 10px 0;margin-top:1.5rem;max-width:72ch}
+.online{display:grid;grid-template-columns:auto 1fr;gap:1.25rem 1.5rem;margin-top:2rem;border-left:4px solid var(--accent);border-radius:0 14px 14px 0}
+@media (max-width:600px){.online{grid-template-columns:1fr}}
+.online .ico{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--accent)}
+.online .ico svg{width:28px;height:28px}
+.online h3{margin:.3rem 0 .5rem}
+.online p{color:var(--muted);max-width:68ch}
+.online ul{margin:.9rem 0 0;padding-left:1.1rem;color:var(--muted)}
+.online li{margin:.25rem 0}
+.online .tba{font-family:var(--font-mono);font-size:.8rem;color:var(--ink);background:color-mix(in srgb,var(--sun) 22%,var(--surface));padding:.05rem .4rem;border-radius:5px;white-space:nowrap}
 .downloads{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
 .dl{display:inline-flex;gap:.6rem;align-items:center;padding:.7rem 1rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none;color:var(--ink);font-weight:600}
 .dl span{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);font-weight:400}
@@ -419,7 +428,7 @@ footer b{color:var(--hero-fg)}
     <p class="lede">Two days of new, often unpublished research on energy, climate and the environment, with engineers, scientists and industry partners in one room. Selected papers are published by Springer.</p>
     <div class="hero-meta">
       <div><span>When</span><strong>June 17–18, 2027</strong></div>
-      <div><span>Where</span><strong>University of Windsor, Ontario</strong></div>
+      <div><span>Where</span><strong>University of Windsor, Ontario <small style="font-weight:400;color:var(--hero-muted)">+ online</small></strong></div>
       <div><span>Abstracts due</span><strong>March 1, 2027</strong></div>
     </div>
     <div class="hero-cta">
@@ -499,6 +508,7 @@ footer b{color:var(--hero-fg)}
       <div class="card"><h3>Every registration includes</h3><p>Breakfasts, coffee breaks and lunches on both days.</p></div>
       <div class="card"><h3>Conference banquet</h3><p>Included with Early Bird, Regular and Late rates, with a bus to and from Sprucewood Shores Estate Winery, 7258 Essex County Rd 50, Amherstburg, ON.</p></div>
       <div class="card"><h3>Companion package</h3><p>Adds an extra banquet ticket for a guest. Not available at the Last Minute rate.</p></div>
+      <div class="card"><h3>Presenting online</h3><p>Authors in the <a href="#online">online technical sessions</a> present through Microsoft Teams. Registration details for online presenters will be announced here.</p></div>
     </div>
     <p style="margin-top:1.75rem"><a class="btn btn-accent" href="https://www.uwindsor.ca/engineering/research/495/turbulence-and-energy-lab-annual-conference" target="_blank" rel="noopener">Go to the registration form</a></p>
   </div>
@@ -567,8 +577,24 @@ footer b{color:var(--hero-fg)}
       <li><h3>Prepare your file</h3><p>Use the 2027 paper template for full papers. Abstracts can be pasted straight into the form.</p></li>
       <li><h3>Submit online</h3><p>Fill in the <a href="#submit-form">submission form</a> below and attach your file. It goes straight to the program committee.</p></li>
       <li><h3>Get a confirmation</h3><p>You’ll receive a confirmation email right away. If it doesn’t arrive, check your spam folder or write to <span class="mono">TELab@uwindsor.ca</span>.</p></li>
-      <li><h3>Present in June</h3><p>Accepted work is presented orally or as a poster. Selected full papers go to the Springer proceedings.</p></li>
+      <li><h3>Present in June</h3><p>Accepted work is presented orally or as a poster, in Windsor or <a href="#online">online through Microsoft Teams</a>. Selected full papers go to the Springer proceedings.</p></li>
     </ol>
+
+    <div class="card online" id="online" aria-labelledby="online-h">
+      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="15" height="12" rx="2"/><path d="m17 9 5-3v10l-5-3"/><path d="M6 20h7"/></svg></div>
+      <div>
+        <p class="eyebrow">New for 2027 · Online technical sessions</p>
+        <h3 id="online-h">Can’t travel to Windsor? Present online.</h3>
+        <p>CEA 2027 adds online technical sessions for authors who cannot attend in person. You present your work live through Microsoft Teams, and the audience in Windsor and online can ask questions just like in any other session.</p>
+        <ul>
+          <li>Choose <b>Online (Microsoft Teams)</b> under “How will you present?” in the <a href="#submit-form">submission form</a>.</li>
+          <li>We’ll email you the Teams link and your time slot before the conference.</li>
+          <li>Session dates and times: <span class="tba">to be announced</span></li>
+          <li>Registration for online presenters: <span class="tba">to be announced</span></li>
+        </ul>
+      </div>
+    </div>
+
     <div class="downloads">
       <a class="dl" href="assets/docs/CEA-paper-template-2027.doc" target="_blank" rel="noopener">Paper template 2027 <span>DOC</span></a>
       <a class="dl" href="assets/docs/CEA-manuscript-review-form.docx" target="_blank" rel="noopener">Manuscript review form <span>DOCX</span></a>
@@ -582,7 +608,7 @@ footer b{color:var(--hero-fg)}
     <div class="panel" id="p-auth" role="tabpanel" aria-labelledby="t-auth">
       <div class="grid-2">
         <div><h3 style="margin-bottom:.6rem">Abstract only or full paper</h3>
-          <ul><li><b>Abstract only:</b> you present orally, but the work is not included in the proceedings, books or special issues.</li><li><b>Full paper:</b> reviewed for inclusion in the Springer proceedings.</li><li>Meet each deadline in the <a href="#dates">important dates</a>.</li></ul></div>
+          <ul><li><b>Abstract only:</b> you present orally, but the work is not included in the proceedings, books or special issues.</li><li><b>Full paper:</b> reviewed for inclusion in the Springer proceedings.</li><li>You can present in person or in an <a href="#online">online session</a> through Microsoft Teams.</li><li>Meet each deadline in the <a href="#dates">important dates</a>.</li></ul></div>
         <div><h3 style="margin-bottom:.6rem">Student poster session</h3>
           <ul><li>Open to teams with at least one student author.</li><li>Choose “Student poster” as the submission type in the form.</li><li>A work can be a poster or a talk. If you do both, the content must be different.</li></ul></div>
       </div>
@@ -592,7 +618,7 @@ footer b{color:var(--hero-fg)}
       <ul><li>It follows the conference template.</li><li>The topic is of interest to attendees.</li><li>It makes a clear and significant contribution.</li><li>It is written in clear English.</li><li>It presents new or novel methods or applications, or new or significantly improved processes, designs, technologies, policies or procedures.</li></ul>
     </div>
     <div class="panel" id="p-chair" role="tabpanel" aria-labelledby="t-chair" hidden>
-      <ul><li>Arrive early and meet each presenter before your session.</li><li>Collect presentation slides before the break.</li><li>Introduce yourself and each speaker.</li><li>Keep every talk on time.</li><li>Moderate questions and answers.</li><li>Close by thanking the speakers and announcing the next session.</li></ul>
+      <ul><li>Arrive early and meet each presenter before your session.</li><li>Collect presentation slides before the break.</li><li>Introduce yourself and each speaker.</li><li>For online talks, check the Microsoft Teams connection with the presenter before the session starts.</li><li>Keep every talk on time.</li><li>Moderate questions and answers.</li><li>Close by thanking the speakers and announcing the next session.</li></ul>
     </div>
     <div class="callout"><b>Want to organize a session?</b> Send your session proposal to <span class="mono">TELab@uwindsor.ca</span>.</div>
   </div>
@@ -621,6 +647,13 @@ footer b{color:var(--hero-fg)}
           <label class="choice"><input type="radio" name="type" id="type-poster" value="Student poster"><span><b>Student poster</b><small>Teams with a student author</small></span></label>
         </div>
       </fieldset>
+      <fieldset>
+        <legend>How will you present?</legend>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="mode" id="mode-person" value="In person" checked><span><b>In person</b><small>At the University of Windsor</small></span></label>
+          <label class="choice"><input type="radio" name="mode" id="mode-online" value="Online (Microsoft Teams)"><span><b>Online (Microsoft Teams)</b><small>In an online technical session</small></span></label>
+        </div>
+      </fieldset>
       <div class="f-grid">
         <div class="f full"><label for="f-title">Title</label><input id="f-title" name="title" required maxlength="250" autocomplete="off"></div>
         <div class="f"><label for="f-name">Presenting author</label><input id="f-name" name="name" required autocomplete="name"></div>
@@ -637,7 +670,7 @@ footer b{color:var(--hero-fg)}
         <div class="f full"><label for="f-file">File <span class="opt" id="file-opt">optional for abstracts</span></label>
           <label class="drop" id="drop"><input id="f-file" name="file" type="file" accept=".pdf,.doc,.docx"><span id="drop-text"><b>Choose a file</b> or drag it here</span></label></div>
         <div class="f full check"><input type="checkbox" id="f-student" name="student" value="yes"><label for="f-student">The presenting author is a student, and I’d like to be considered for a student award.</label></div>
-        <div class="f full check"><input type="checkbox" id="f-agree" name="agree" required><label for="f-agree">I confirm that all authors have approved this submission, and that the presenting author will attend the conference.</label></div>
+        <div class="f full check"><input type="checkbox" id="f-agree" name="agree" required><label for="f-agree">I confirm that all authors have approved this submission, and that the presenting author will attend the conference, in person or online.</label></div>
         <div class="hp" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
       </div>
       <p class="f-error" id="f-error" role="alert" hidden></p>
@@ -937,7 +970,7 @@ footer b{color:var(--hero-fg)}
       if(f&&f.size>MAXB)return fail("That file is larger than 10 MB. Please compress it or email TELab@uwindsor.ca.",drop);
       var ag=document.getElementById("f-agree");if(!ag.checked)return fail("Please confirm the statement at the bottom of the form.",ag);
       if(document.getElementById("f-website").value)return; // bot
-      var data={type:t,title:val("f-title"),name:val("f-name"),email:val("f-email"),affiliation:val("f-aff"),theme:val("f-theme"),coauthors:val("f-coauthors"),manuscriptId:val("f-ms"),abstract:abs.value.trim(),student:document.getElementById("f-student").checked};
+      var data={type:t,title:val("f-title"),name:val("f-name"),email:val("f-email"),affiliation:val("f-aff"),theme:val("f-theme"),coauthors:val("f-coauthors"),manuscriptId:val("f-ms"),abstract:abs.value.trim(),mode:(form.querySelector('input[name="mode"]:checked')||{}).value||"In person",student:document.getElementById("f-student").checked};
       function val(id){return document.getElementById(id).value.trim();}
       btn.disabled=true;btn.textContent="Sending…";
       (f?readFile(f):Promise.resolve(null)).then(function(b64){

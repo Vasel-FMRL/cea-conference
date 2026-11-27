@@ -37,10 +37,10 @@ function doPost(e) {
     }
 
     getSheet_(folder).appendRow([new Date(), id, d.type, d.title, d.name, d.email, d.affiliation,
-      d.theme || '', d.coauthors || '', d.manuscriptId || '', d.student ? 'Yes' : 'No', d.abstract, fileUrl]);
+      d.theme || '', d.coauthors || '', d.manuscriptId || '', d.student ? 'Yes' : 'No', d.abstract, fileUrl, d.mode || 'In person']);
 
     var rows = [
-      ['Submission ID', id], ['Type', d.type], ['Title', d.title], ['Presenting author', d.name],
+      ['Submission ID', id], ['Type', d.type], ['Presenting', d.mode || 'In person'], ['Title', d.title], ['Presenting author', d.name],
       ['Email', d.email], ['Affiliation', d.affiliation], ['Theme', d.theme || ''],
       ['Co-authors', d.coauthors || ''], ['Manuscript ID', d.manuscriptId || ''],
       ['Student award', d.student ? 'Yes' : 'No'], ['File', fileUrl ? fileUrl : 'None']
@@ -83,7 +83,7 @@ function getSheet_(folder) {
   DriveApp.getFileById(ss.getId()).moveTo(folder);
   var sh = ss.getSheets()[0];
   sh.appendRow(['Received', 'ID', 'Type', 'Title', 'Presenting author', 'Email', 'Affiliation', 'Theme',
-    'Co-authors', 'Manuscript ID', 'Student award', 'Abstract', 'File']);
+    'Co-authors', 'Manuscript ID', 'Student award', 'Abstract', 'File', 'Presenting']);
   sh.setFrozenRows(1);
   return sh;
 }
