@@ -196,6 +196,7 @@ tr.closed td.num{text-decoration:line-through}
 .online p{color:var(--muted);max-width:68ch}
 .online ul{margin:.9rem 0 0;padding-left:1.1rem;color:var(--muted)}
 .online li{margin:.25rem 0}
+thead .th-note{display:block;margin-top:.2rem;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.04em;text-transform:none;color:var(--sun-ink);background:color-mix(in srgb,var(--sun) 28%,var(--surface));padding:.05rem .4rem;border-radius:5px;width:max-content}
 .online .tba{font-family:var(--font-mono);font-size:.8rem;color:var(--ink);background:color-mix(in srgb,var(--sun) 22%,var(--surface));padding:.05rem .4rem;border-radius:5px;white-space:nowrap}
 .downloads{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
 .dl{display:inline-flex;gap:.6rem;align-items:center;padding:.7rem 1rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none;color:var(--ink);font-weight:600}
@@ -428,7 +429,7 @@ footer b{color:var(--hero-fg)}
     <p class="lede">Two days of new, often unpublished research on energy, climate and the environment, with engineers, scientists and industry partners in one room. Selected papers are published by Springer.</p>
     <div class="hero-meta">
       <div><span>When</span><strong>June 17–18, 2027</strong></div>
-      <div><span>Where</span><strong>University of Windsor, Ontario <small style="font-weight:400;color:var(--hero-muted)">+ online</small></strong></div>
+      <div><span>Where</span><strong>University of Windsor, Ontario <small style="font-weight:400;color:var(--hero-muted)">+ online (limited spots)</small></strong></div>
       <div><span>Abstracts due</span><strong>March 1, 2027</strong></div>
     </div>
     <div class="hero-cta">
@@ -500,7 +501,7 @@ footer b{color:var(--hero-fg)}
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th scope="col">Rate (CAD)</th><th scope="col">Standard</th><th scope="col">Student</th><th scope="col">Online</th><th scope="col">Companion</th></tr></thead>
+        <thead><tr><th scope="col">Rate (CAD)</th><th scope="col">Standard</th><th scope="col">Student</th><th scope="col">Online<span class="th-note">Limited spots</span></th><th scope="col">Companion</th></tr></thead>
         <tbody id="fees"></tbody>
       </table>
     </div>
@@ -508,7 +509,7 @@ footer b{color:var(--hero-fg)}
       <div class="card"><h3>Every in-person registration includes</h3><p>Breakfasts, coffee breaks and lunches on both days.</p></div>
       <div class="card"><h3>Conference banquet</h3><p>Included with Early Bird, Regular and Late rates, with a bus to and from Sprucewood Shores Estate Winery, 7258 Essex County Rd 50, Amherstburg, ON.</p></div>
       <div class="card"><h3>Companion package</h3><p>Adds an extra banquet ticket for a guest. Not available at the Last Minute rate.</p></div>
-      <div class="card"><h3>Online rate</h3><p>For authors presenting in the <a href="#online">online technical sessions</a> through Microsoft Teams. It covers the online sessions only, without meals or the banquet. Online spots are limited and may close early.</p></div>
+      <div class="card"><h3>Online rate</h3><p>For authors presenting in the <a href="#online">online technical sessions</a> through Microsoft Teams. It covers the online sessions only, without meals or the banquet. Once the online program is full, this rate closes, even before the listed date.</p></div>
     </div>
     <p style="margin-top:1.75rem"><a class="btn btn-accent" href="https://www.uwindsor.ca/engineering/research/495/turbulence-and-energy-lab-annual-conference" target="_blank" rel="noopener">Go to the registration form</a></p>
   </div>
@@ -577,7 +578,7 @@ footer b{color:var(--hero-fg)}
       <li><h3>Prepare your file</h3><p>Use the 2027 paper template for full papers. Abstracts can be pasted straight into the form.</p></li>
       <li><h3>Submit online</h3><p>Fill in the <a href="#submit-form">submission form</a> below and attach your file. It goes straight to the program committee.</p></li>
       <li><h3>Get a confirmation</h3><p>You’ll receive a confirmation email right away. If it doesn’t arrive, check your spam folder or write to <span class="mono">TELab@uwindsor.ca</span>.</p></li>
-      <li><h3>Present in June</h3><p>Accepted work is presented orally or as a poster, in Windsor or <a href="#online">online through Microsoft Teams</a>. Selected full papers go to the Springer proceedings.</p></li>
+      <li><h3>Present in June</h3><p>Accepted work is presented orally or as a poster, in Windsor or <a href="#online">online through Microsoft Teams</a> while online slots last. Selected full papers go to the Springer proceedings.</p></li>
     </ol>
 
     <div class="card online" id="online" aria-labelledby="online-h">
@@ -611,7 +612,7 @@ footer b{color:var(--hero-fg)}
     <div class="panel" id="p-auth" role="tabpanel" aria-labelledby="t-auth">
       <div class="grid-2">
         <div><h3 style="margin-bottom:.6rem">Abstract only or full paper</h3>
-          <ul><li><b>Abstract only:</b> you present orally, but the work is not included in the proceedings, books or special issues.</li><li><b>Full paper:</b> reviewed for inclusion in the Springer proceedings.</li><li>You can present in person or in an <a href="#online">online session</a> through Microsoft Teams.</li><li>Meet each deadline in the <a href="#dates">important dates</a>.</li></ul></div>
+          <ul><li><b>Abstract only:</b> you present orally, but the work is not included in the proceedings, books or special issues.</li><li><b>Full paper:</b> reviewed for inclusion in the Springer proceedings.</li><li>You can present in person or in an <a href="#online">online session</a> through Microsoft Teams. Online sessions have a fixed number of slots, so request one early.</li><li>Meet each deadline in the <a href="#dates">important dates</a>.</li></ul></div>
         <div><h3 style="margin-bottom:.6rem">Student poster session</h3>
           <ul><li>Open to teams with at least one student author.</li><li>Choose “Student poster” as the submission type in the form.</li><li>A work can be a poster or a talk. If you do both, the content must be different.</li></ul></div>
       </div>
@@ -637,6 +638,7 @@ footer b{color:var(--hero-fg)}
         <li>Your submission goes to the conference office and both chairs at once.</li>
         <li>You’ll get a confirmation email with a copy of what you sent.</li>
         <li>Files: PDF, DOC or DOCX, up to 10 MB.</li>
+        <li>Presenting online? Those slots are capped and can fill up before the deadline.</li>
         <li>Questions? <span class="mono">TELab@uwindsor.ca</span></li>
       </ul>
     </div>
