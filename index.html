@@ -642,11 +642,11 @@ footer b{color:var(--hero-fg)}
         <li>Questions? <span class="mono">TELab@uwindsor.ca</span></li>
       </ul>
     </div>
-    <form class="card sub-form" id="subForm" novalidate>
+    <form class="card sub-form" id="subForm" novalidate autocomplete="off">
       <fieldset>
         <legend>Submission type</legend>
         <div class="choice-row" role="radiogroup">
-          <label class="choice"><input type="radio" name="type" id="type-abstract" value="Abstract only" checked><span><b>Abstract only</b><small>Oral presentation, not in proceedings</small></span></label>
+          <label class="choice"><input type="radio" name="type" id="type-abstract" value="Abstract only"><span><b>Abstract only</b><small>Oral presentation, not in proceedings</small></span></label>
           <label class="choice"><input type="radio" name="type" id="type-paper" value="Full paper"><span><b>Full paper</b><small>Reviewed for Springer proceedings</small></span></label>
           <label class="choice"><input type="radio" name="type" id="type-revised" value="Revised manuscript"><span><b>Revised manuscript</b><small>After reviewer comments</small></span></label>
           <label class="choice"><input type="radio" name="type" id="type-poster" value="Student poster"><span><b>Student poster</b><small>Teams with a student author</small></span></label>
@@ -655,7 +655,7 @@ footer b{color:var(--hero-fg)}
       <fieldset>
         <legend>How will you present?</legend>
         <div class="choice-row">
-          <label class="choice"><input type="radio" name="mode" id="mode-person" value="In person" checked><span><b>In person</b><small>At the University of Windsor</small></span></label>
+          <label class="choice"><input type="radio" name="mode" id="mode-person" value="In person"><span><b>In person</b><small>At the University of Windsor</small></span></label>
           <label class="choice"><input type="radio" name="mode" id="mode-online" value="Online (Microsoft Teams)"><span><b>Online (Microsoft Teams)</b><small>June 18, Eastern Time · limited spots · not eligible for student awards</small></span></label>
         </div>
       </fieldset>
@@ -952,7 +952,8 @@ footer b{color:var(--hero-fg)}
     var MAXW=300,MAXB=10*1024*1024;
     function words(){var n=(abs.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+" / "+MAXW+" words";wc.classList.toggle("over",n>MAXW);return n;}
     abs.addEventListener("input",words);
-    function type(){return form.querySelector('input[name="type"]:checked').value;}
+    function type(){return (form.querySelector('input[name="type"]:checked')||{}).value||"";}
+    function mode(){return (form.querySelector('input[name="mode"]:checked')||{}).value||"";}
     function syncType(){var t=type();msWrap.hidden=t!=="Revised manuscript";fileOpt.textContent=(t==="Full paper"||t==="Revised manuscript")?"required: PDF, DOC or DOCX":"optional for abstracts and posters";}
     form.querySelectorAll('input[name="type"]').forEach(function(r){r.addEventListener("change",syncType);});syncType();
     function showFile(){var f=fileIn.files[0];dropText.innerHTML=f?"<b>"+f.name.replace(/[<>&]/g,"")+"</b> · "+(f.size/1048576).toFixed(1)+" MB":"<b>Choose a file</b> or drag it here";}
@@ -965,6 +966,8 @@ footer b{color:var(--hero-fg)}
     function readFile(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1]);};r.onerror=rej;r.readAsDataURL(f);});}
     form.addEventListener("submit",function(e){
       e.preventDefault();err.hidden=true;
+      if(!type())return fail("Please choose a submission type.",document.getElementById("type-abstract"));
+      if(!mode())return fail("Please choose whether you will present in person or online.",document.getElementById("mode-person"));
       var req=[["f-title","Please add a title."],["f-name","Please add the presenting author’s name."],["f-email","Please add an email address."],["f-aff","Please add an affiliation."],["f-theme","Please choose a theme."],["f-abstract","Please paste your abstract."]];
       for(var i=0;i<req.length;i++){var el=document.getElementById(req[i][0]);if(!el.value.trim())return fail(req[i][1],el);}
       var em=document.getElementById("f-email");if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim()))return fail("That email address doesn’t look right. Please check it.",em);
@@ -975,7 +978,7 @@ footer b{color:var(--hero-fg)}
       if(f&&f.size>MAXB)return fail("That file is larger than 10 MB. Please compress it or email TELab@uwindsor.ca.",drop);
       var ag=document.getElementById("f-agree");if(!ag.checked)return fail("Please confirm the statement at the bottom of the form.",ag);
       if(document.getElementById("f-website").value)return; // bot
-      var data={type:t,title:val("f-title"),name:val("f-name"),email:val("f-email"),affiliation:val("f-aff"),theme:val("f-theme"),coauthors:val("f-coauthors"),manuscriptId:val("f-ms"),abstract:abs.value.trim(),mode:(form.querySelector('input[name="mode"]:checked')||{}).value||"In person",student:document.getElementById("f-student").checked};
+      var data={type:t,title:val("f-title"),name:val("f-name"),email:val("f-email"),affiliation:val("f-aff"),theme:val("f-theme"),coauthors:val("f-coauthors"),manuscriptId:val("f-ms"),abstract:abs.value.trim(),mode:mode(),student:document.getElementById("f-student").checked};
       function val(id){return document.getElementById(id).value.trim();}
       btn.disabled=true;btn.textContent="Sending…";
       (f?readFile(f):Promise.resolve(null)).then(function(b64){
@@ -994,6 +997,8 @@ footer b{color:var(--hero-fg)}
     });
     function syncMode(){var on=document.getElementById("mode-online").checked,st=document.getElementById("f-student");st.disabled=on;if(on)st.checked=false;st.parentNode.style.opacity=on?.5:"";}
     [].forEach.call(form.querySelectorAll('input[name="mode"]'),function(r){r.addEventListener("change",syncMode);});
+    function blank(){form.reset();syncMode();showFile();words();syncType();}
+    window.addEventListener("pageshow",blank);
     document.getElementById("f-again").addEventListener("click",function(){form.reset();syncMode();showFile();words();syncType();[].forEach.call(form.children,function(c){c.hidden=(c===done||c===err);});msWrap.hidden=type()!=="Revised manuscript";});
   }
   // hero video: respect reduced motion
