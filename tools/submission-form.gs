@@ -91,7 +91,11 @@ function doPost(e) {
   }
 }
 
-function doGet() { return json_({ ok: true, service: CONFERENCE + ' submissions' }); }
+function doGet(e) {
+  var k = relayKey_();
+  if (k && e && e.parameter && e.parameter.testRelay === k) { testRelay(); return json_({ ok: true, test: 'relay hand-off sent' }); }
+  return json_({ ok: true, service: CONFERENCE + ' submissions', relay: !!k });
+}
 
 function getFolder_() {
   var it = DriveApp.getFoldersByName(FOLDER_NAME);
