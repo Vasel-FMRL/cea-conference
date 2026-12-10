@@ -65,7 +65,7 @@ function doPost(e) {
         'Here is a copy for your records. Please quote your submission ID in any correspondence.</p>' + html +
         '<p>Best regards,<br>CEA Organizing Committee<br>TELab@uwindsor.ca</p>';
 
-    var key = PropertiesService.getScriptProperties().getProperty('RELAY_KEY');
+    var key = relayKey_();
     if (key) {
       var relay = {
         key: key, id: id,
@@ -111,6 +111,13 @@ function getSheet_(folder) {
   return sh;
 }
 
+/** Relay key: Script Property RELAY_KEY, or RELAY_KEY_LOCAL from relay-key.js (kept out of git, pushed only with clasp). */
+function relayKey_() {
+  var k = PropertiesService.getScriptProperties().getProperty('RELAY_KEY');
+  if (k) return k;
+  return (typeof RELAY_KEY_LOCAL !== 'undefined' && RELAY_KEY_LOCAL) ? RELAY_KEY_LOCAL : null;
+}
+
 function esc_(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
@@ -129,7 +136,7 @@ function enableRelay() {
 
 /** Sends a fake hand-off to RELAY_TO (both emails come back to that inbox) to test the flow. */
 function testRelay() {
-  var key = PropertiesService.getScriptProperties().getProperty('RELAY_KEY');
+  var key = relayKey_();
   if (!key) throw new Error('Run enableRelay first');
   var relay = { key: key, id: 'CEA27-TEST', committeeTo: RELAY_TO, committeeSubject: '[' + CONFERENCE + '] TEST committee copy',
     committeeHtml: '<p>Test committee email sent from the USF mailbox.</p>', committeeReplyTo: RELAY_TO,

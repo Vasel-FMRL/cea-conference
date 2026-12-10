@@ -27,7 +27,13 @@ then deletes the hand-off. It uses standard Outlook connectors only, so no Premi
       Reply To: `outputs('Relay')?['authorReplyTo']`.
    4. **Delete email (V2).** Message Id: `triggerOutputs()?['body/id']`.
 
-## Turning it on and off (Apps Script editor)
+## Turning it on and off
+
+The relay is on when a key exists. The key comes from the `RELAY_KEY` script property, or from a
+`relay-key.js` file (`var RELAY_KEY_LOCAL = '...';`). That file sits only in the clasp folder on
+Ahmad's PC and is never committed. Delete the file and push again to switch the relay off.
+
+Apps Script editor helpers:
 
 - `enableRelay()` creates the key, logs it, and switches the relay on. Paste the key into the Condition.
 - `testRelay()` sends a test hand-off. Both test emails should arrive in the USF inbox from the USF address.
