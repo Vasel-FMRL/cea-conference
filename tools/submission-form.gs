@@ -7,6 +7,13 @@
  *  3. Emails the committee with the abstract and the file attached.
  *  4. Emails the author a confirmation.
  *
+ * Emails go out one of two ways:
+ *  - Relay (when the RELAY_KEY script property is set): one hand-off email
+ *    goes to RELAY_TO with relay.json (and the paper) attached. A Power
+ *    Automate flow in that Microsoft 365 mailbox sends both emails from
+ *    the USF address and deletes the hand-off. See tools/POWER-AUTOMATE-RELAY.md.
+ *  - Direct (no RELAY_KEY): Gmail sends both emails itself.
+ *
  * Setup: see tools/SUBMISSION-FORM-SETUP.md in this repository.
  */
 
@@ -14,6 +21,8 @@ var COMMITTEE = ['vaselbehagh@usf.edu', 'dting@uwindsor.ca', 'TELab@uwindsor.ca'
 var CONFERENCE = 'CEA 2027';
 var FOLDER_NAME = 'CEA 2027 Submissions';
 var MAX_BYTES = 10 * 1024 * 1024;
+var RELAY_TO = 'vaselbehagh@usf.edu';
+var RELAY_SUBJECT = '[CEA-RELAY]';
 
 function doPost(e) {
   try {
@@ -50,17 +59,31 @@ function doPost(e) {
     }).join('');
     var html = '<table>' + table + '</table><h3>Abstract</h3><p style="white-space:pre-wrap">' + esc_(d.abstract) + '</p>';
 
-    var opts = { htmlBody: html, replyTo: d.email, name: CONFERENCE + ' Submissions' };
-    if (blob) opts.attachments = [blob];
-    MailApp.sendEmail(COMMITTEE.join(','), '[' + CONFERENCE + '] ' + d.type + ': ' + d.title, 'New submission ' + id, opts);
-
-    MailApp.sendEmail(d.email, CONFERENCE + ': we received your submission (' + id + ')', '', {
-      name: CONFERENCE,
-      replyTo: 'TELab@uwindsor.ca',
-      htmlBody: '<p>Dear ' + esc_(d.name) + ',</p><p>Thank you for your submission to the Cleaner Earth &amp; Atmosphere Conference. ' +
+    var committeeSubject = '[' + CONFERENCE + '] ' + d.type + ': ' + d.title;
+    var authorSubject = CONFERENCE + ': we received your submission (' + id + ')';
+    var authorHtml = '<p>Dear ' + esc_(d.name) + ',</p><p>Thank you for your submission to the Cleaner Earth &amp; Atmosphere Conference. ' +
         'Here is a copy for your records. Please quote your submission ID in any correspondence.</p>' + html +
-        '<p>Best regards,<br>CEA Organizing Committee<br>TELab@uwindsor.ca</p>'
-    });
+        '<p>Best regards,<br>CEA Organizing Committee<br>TELab@uwindsor.ca</p>';
+
+    var key = PropertiesService.getScriptProperties().getProperty('RELAY_KEY');
+    if (key) {
+      var relay = {
+        key: key, id: id,
+        committeeTo: COMMITTEE.join(';'), committeeSubject: committeeSubject, committeeHtml: html, committeeReplyTo: d.email,
+        authorTo: d.email, authorSubject: authorSubject, authorHtml: authorHtml, authorReplyTo: 'TELab@uwindsor.ca',
+        hasFile: !!blob
+      };
+      var atts = [Utilities.newBlob(JSON.stringify(relay), 'application/json', 'relay.json')];
+      if (blob) atts.push(blob);
+      MailApp.sendEmail(RELAY_TO, RELAY_SUBJECT + ' ' + id, 'Automated hand-off for the CEA submission form. Power Automate deletes this message.', {
+        name: CONFERENCE + ' relay', attachments: atts
+      });
+    } else {
+      var opts = { htmlBody: html, replyTo: d.email, name: CONFERENCE + ' Submissions' };
+      if (blob) opts.attachments = [blob];
+      MailApp.sendEmail(COMMITTEE.join(','), committeeSubject, 'New submission ' + id, opts);
+      MailApp.sendEmail(d.email, authorSubject, '', { name: CONFERENCE, replyTo: 'TELab@uwindsor.ca', htmlBody: authorHtml });
+    }
 
     return json_({ ok: true, id: id });
   } catch (err) {
@@ -94,6 +117,32 @@ function esc_(s) {
 
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/** Run once to switch on the USF relay. Logs the key to paste into the Power Automate flow. */
+function enableRelay() {
+  var key = Utilities.getUuid();
+  PropertiesService.getScriptProperties().setProperty('RELAY_KEY', key);
+  Logger.log('RELAY_KEY = ' + key);
+  return key;
+}
+
+/** Sends a fake hand-off to RELAY_TO (both emails come back to that inbox) to test the flow. */
+function testRelay() {
+  var key = PropertiesService.getScriptProperties().getProperty('RELAY_KEY');
+  if (!key) throw new Error('Run enableRelay first');
+  var relay = { key: key, id: 'CEA27-TEST', committeeTo: RELAY_TO, committeeSubject: '[' + CONFERENCE + '] TEST committee copy',
+    committeeHtml: '<p>Test committee email sent from the USF mailbox.</p>', committeeReplyTo: RELAY_TO,
+    authorTo: RELAY_TO, authorSubject: CONFERENCE + ': TEST author confirmation', authorHtml: '<p>Test author confirmation.</p>',
+    authorReplyTo: 'TELab@uwindsor.ca', hasFile: true };
+  MailApp.sendEmail(RELAY_TO, RELAY_SUBJECT + ' CEA27-TEST', 'Automated test hand-off.', { name: CONFERENCE + ' relay',
+    attachments: [Utilities.newBlob(JSON.stringify(relay), 'application/json', 'relay.json'),
+                  Utilities.newBlob('Test attachment', 'text/plain', 'test-attachment.txt')] });
+}
+
+/** Run to go back to sending directly from Gmail. */
+function disableRelay() {
+  PropertiesService.getScriptProperties().deleteProperty('RELAY_KEY');
 }
 
 /** Run once from the editor to grant Drive, Sheets and Gmail permissions. */
