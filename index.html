@@ -660,7 +660,7 @@ footer b{color:var(--hero-fg)}
         </div>
       </fieldset>
       <div class="f-grid">
-        <div class="f full"><label for="f-title">Title</label><input id="f-title" name="title" required maxlength="250" autocomplete="off"></div>
+        <div class="f full"><label for="f-title">Paper or presentation title</label><input id="f-title" name="title" required maxlength="250" autocomplete="off" placeholder="e.g., Wind Turbine Wake Recovery in Complex Terrain"></div>
         <div class="f"><label for="f-name">Presenting author</label><input id="f-name" name="name" required autocomplete="name"></div>
         <div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
         <div class="f"><label for="f-aff">Affiliation</label><input id="f-aff" name="affiliation" required autocomplete="organization"></div>
@@ -968,7 +968,7 @@ footer b{color:var(--hero-fg)}
       e.preventDefault();err.hidden=true;
       if(!type())return fail("Please choose a submission type.",document.getElementById("type-abstract"));
       if(!mode())return fail("Please choose whether you will present in person or online.",document.getElementById("mode-person"));
-      var req=[["f-title","Please add a title."],["f-name","Please add the presenting author’s name."],["f-email","Please add an email address."],["f-aff","Please add an affiliation."],["f-theme","Please choose a theme."],["f-abstract","Please paste your abstract."]];
+      var req=[["f-title","Please add the title of your paper or presentation."],["f-name","Please add the presenting author’s name."],["f-email","Please add an email address."],["f-aff","Please add an affiliation."],["f-theme","Please choose a theme."],["f-abstract","Please paste your abstract."]];
       for(var i=0;i<req.length;i++){var el=document.getElementById(req[i][0]);if(!el.value.trim())return fail(req[i][1],el);}
       var em=document.getElementById("f-email");if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim()))return fail("That email address doesn’t look right. Please check it.",em);
       if(words()>MAXW)return fail("Your abstract is over "+MAXW+" words. Please shorten it.",abs);
