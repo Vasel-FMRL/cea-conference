@@ -363,6 +363,13 @@ thead .th-note{display:block;margin-top:.2rem;font-family:var(--font-mono);font-
 .opt{font-weight:400;color:var(--muted);font-size:.85rem;margin-left:.3rem}
 .hint{font-family:var(--font-mono);font-size:.78rem;color:var(--muted);margin-top:.35rem;align-self:flex-end}
 .hint.over{color:#C2410C}
+.co-title{font-weight:700;font-size:.95rem;margin-bottom:.4rem}
+.co-row{display:grid;grid-template-columns:1fr 1fr 1.2fr auto;gap:.5rem;margin-bottom:.5rem;align-items:center}
+.co-row .co-del{font:inherit;font-size:1.3rem;line-height:1;width:2.4rem;height:2.4rem;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer}
+.co-row .co-del:hover{border-color:#C2410C;color:#C2410C}
+.co-add{align-self:flex-start;font:inherit;font-weight:700;font-size:.95rem;color:var(--accent);background:none;border:1.5px dashed var(--accent);border-radius:999px;padding:.5rem 1rem;cursor:pointer}
+.co-note{font-size:.85rem;color:var(--muted);margin:.4rem 0 0}
+@media (max-width:560px){.co-row{grid-template-columns:1fr auto;padding:.6rem;border:1px solid var(--line);border-radius:10px}.co-row input{grid-column:1}.co-row .co-del{grid-column:2;grid-row:1}}
 .drop{display:block;border:1.5px dashed var(--line);border-radius:10px;padding:1.1rem;text-align:center;cursor:pointer;background:var(--bg);font-weight:400!important;color:var(--muted)}
 .drop b{color:var(--accent)}
 .drop.drag,.drop:focus-within{border-color:var(--accent)}
@@ -669,7 +676,7 @@ footer b{color:var(--hero-fg)}
             <option value="">Choose a theme</option>
             <option>Renewable energy</option><option>Clean energy systems</option><option>Atmosphere and water</option><option>Environmental science and health</option><option>Society and policy</option><option>Other</option>
           </select></div>
-        <div class="f full"><label for="f-coauthors">Co-authors <span class="opt">optional</span></label><input id="f-coauthors" name="coauthors" placeholder="Name (Affiliation), Name (Affiliation)"></div>
+        <div class="f full" role="group" aria-labelledby="co-h"><div class="co-title" id="co-h">Co-authors</div><div id="co-list"></div><button type="button" class="co-add" id="co-add">+ Add a co-author</button><p class="co-note">Add each co-author with their name, affiliation and email. All three are required. Skip this if you are the only author.</p></div>
         <div class="f full" id="ms-wrap"><label for="f-ms">Manuscript ID <span class="opt">for revised manuscripts</span></label><input id="f-ms" name="manuscriptId" placeholder="From your decision email"></div>
         <div class="f full"><label for="f-abstract">Abstract</label><textarea id="f-abstract" name="abstract" rows="7" required></textarea><span class="hint" id="wc">0 / 300 words</span></div>
         <div class="f full"><label for="f-file">File <span class="opt" id="file-opt">optional for abstracts</span></label>
@@ -952,6 +959,13 @@ footer b{color:var(--hero-fg)}
     var MAXW=300,MAXB=10*1024*1024;
     function words(){var n=(abs.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+" / "+MAXW+" words";wc.classList.toggle("over",n>MAXW);return n;}
     abs.addEventListener("input",words);
+    var coList=document.getElementById("co-list"),coN=0;
+    function addCo(){coN++;var r=document.createElement("div");r.className="co-row";
+      r.innerHTML='<input aria-label="Co-author name" placeholder="Full name" autocomplete="off"><input aria-label="Co-author affiliation" placeholder="Affiliation" autocomplete="off"><input type="email" aria-label="Co-author email" placeholder="Email" autocomplete="off"><button type="button" class="co-del" aria-label="Remove this co-author">×</button>';
+      r.querySelector(".co-del").addEventListener("click",function(){r.remove();});coList.appendChild(r);r.querySelector("input").focus();}
+    document.getElementById("co-add").addEventListener("click",addCo);
+    function coRows(){return [].map.call(coList.querySelectorAll(".co-row"),function(r){return [].map.call(r.querySelectorAll("input"),function(i){return i.value.trim();});});}
+    function coText(){return coRows().map(function(c){return c[0]+" ("+c[1]+") <"+c[2]+">";}).join("; ");}
     function type(){return (form.querySelector('input[name="type"]:checked')||{}).value||"";}
     function mode(){return (form.querySelector('input[name="mode"]:checked')||{}).value||"";}
     function syncType(){var t=type();msWrap.hidden=t!=="Revised manuscript";fileOpt.textContent=(t==="Full paper"||t==="Revised manuscript")?"required: PDF, DOC or DOCX":"optional for abstracts and posters";}
@@ -971,6 +985,10 @@ footer b{color:var(--hero-fg)}
       var req=[["f-title","Please add the title of your paper or presentation."],["f-name","Please add the presenting author’s name."],["f-email","Please add an email address."],["f-aff","Please add an affiliation."],["f-theme","Please choose a theme."],["f-abstract","Please paste your abstract."]];
       for(var i=0;i<req.length;i++){var el=document.getElementById(req[i][0]);if(!el.value.trim())return fail(req[i][1],el);}
       var em=document.getElementById("f-email");if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim()))return fail("That email address doesn’t look right. Please check it.",em);
+      var rows=coList.querySelectorAll(".co-row");
+      for(var k=0;k<rows.length;k++){var ins=rows[k].querySelectorAll("input"),nm=["name","affiliation","email address"];
+        for(var j=0;j<3;j++){if(!ins[j].value.trim())return fail("Please add co-author "+(k+1)+"’s "+nm[j]+", or remove that row.",ins[j]);}
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ins[2].value.trim()))return fail("Co-author "+(k+1)+"’s email address doesn’t look right. Please check it.",ins[2]);}
       if(words()>MAXW)return fail("Your abstract is over "+MAXW+" words. Please shorten it.",abs);
       var t=type(),f=fileIn.files[0];
       if((t==="Full paper"||t==="Revised manuscript")&&!f)return fail("Please attach your "+(t==="Full paper"?"paper":"revised manuscript")+".",drop);
@@ -978,7 +996,7 @@ footer b{color:var(--hero-fg)}
       if(f&&f.size>MAXB)return fail("That file is larger than 10 MB. Please compress it or email TELab@uwindsor.ca.",drop);
       var ag=document.getElementById("f-agree");if(!ag.checked)return fail("Please confirm the statement at the bottom of the form.",ag);
       if(document.getElementById("f-website").value)return; // bot
-      var data={type:t,title:val("f-title"),name:val("f-name"),email:val("f-email"),affiliation:val("f-aff"),theme:val("f-theme"),coauthors:val("f-coauthors"),manuscriptId:val("f-ms"),abstract:abs.value.trim(),mode:mode(),student:document.getElementById("f-student").checked};
+      var data={type:t,title:val("f-title"),name:val("f-name"),email:val("f-email"),affiliation:val("f-aff"),theme:val("f-theme"),coauthors:coText(),coauthorEmails:coRows().map(function(r){return r[2];}).join(", "),manuscriptId:val("f-ms"),abstract:abs.value.trim(),mode:mode(),student:document.getElementById("f-student").checked};
       function val(id){return document.getElementById(id).value.trim();}
       btn.disabled=true;btn.textContent="Sending…";
       (f?readFile(f):Promise.resolve(null)).then(function(b64){
@@ -997,9 +1015,9 @@ footer b{color:var(--hero-fg)}
     });
     function syncMode(){var on=document.getElementById("mode-online").checked,st=document.getElementById("f-student");st.disabled=on;if(on)st.checked=false;st.parentNode.style.opacity=on?.5:"";}
     [].forEach.call(form.querySelectorAll('input[name="mode"]'),function(r){r.addEventListener("change",syncMode);});
-    function blank(){form.reset();syncMode();showFile();words();syncType();}
+    function blank(){coList.innerHTML="";form.reset();syncMode();showFile();words();syncType();}
     window.addEventListener("pageshow",blank);
-    document.getElementById("f-again").addEventListener("click",function(){form.reset();syncMode();showFile();words();syncType();[].forEach.call(form.children,function(c){c.hidden=(c===done||c===err);});msWrap.hidden=type()!=="Revised manuscript";});
+    document.getElementById("f-again").addEventListener("click",function(){coList.innerHTML="";form.reset();syncMode();showFile();words();syncType();[].forEach.call(form.children,function(c){c.hidden=(c===done||c===err);});msWrap.hidden=type()!=="Revised manuscript";});
   }
   // hero video: respect reduced motion
   var hv=document.getElementById("heroVideo");
