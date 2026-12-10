@@ -7,6 +7,8 @@
  *  3. Emails the committee with the abstract and the file attached.
  *  4. Emails the author a confirmation.
  *
+ * It also keeps the visitor count shown in the site footer (see doGet).
+ *
  * Emails go out one of two ways:
  *  - Relay (when the RELAY_KEY script property is set): one hand-off email
  *    goes to RELAY_TO with relay.json (and the paper) attached. A Power
@@ -91,7 +93,31 @@ function doPost(e) {
   }
 }
 
+/**
+ * Visitor counter. The website calls ?counter=visitors once per new visitor
+ * (with &hit=1) and without hit to just read the total.
+ */
+var COUNTER_START = 0;
+
 function doGet(e) {
+  var p = (e && e.parameter) || {};
+  if (p.counter === 'visitors') {
+    var props = PropertiesService.getScriptProperties();
+    var n;
+    if (p.hit === '1') {
+      var lock = LockService.getScriptLock();
+      lock.waitLock(10000);
+      try {
+        n = Number(props.getProperty('visitors') || COUNTER_START) + 1;
+        props.setProperty('visitors', String(n));
+      } finally {
+        lock.releaseLock();
+      }
+    } else {
+      n = Number(props.getProperty('visitors') || COUNTER_START);
+    }
+    return json_({ ok: true, visitors: n });
+  }
   var k = relayKey_();
   if (k && e && e.parameter && e.parameter.testRelay === k) { testRelay(); return json_({ ok: true, test: 'relay hand-off sent' }); }
   return json_({ ok: true, service: CONFERENCE + ' submissions', relay: !!k });
