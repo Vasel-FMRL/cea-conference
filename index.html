@@ -611,6 +611,8 @@ footer b{color:var(--hero-fg)}
       <a class="dl" href="assets/docs/CEA-manuscript-review-form.docx" target="_blank" rel="noopener">Manuscript review form <span>DOCX</span></a>
     </div>
 
+    <div class="callout" id="ai-policy"><b>Use of AI tools.</b> Generative AI tools (such as ChatGPT) must not be used to generate, analyze, or interpret any data, results, figures, or conclusions presented in the paper. Authors may use AI tools only to improve the language and readability of their own writing (grammar, spelling, and style). Authors remain fully responsible for the content of their paper, and submissions found to contain AI-generated results may be rejected.</div>
+
     <div class="tabs" role="tablist" aria-label="Guidelines by role">
       <button role="tab" id="t-auth" aria-selected="true" aria-controls="p-auth">For authors</button>
       <button role="tab" id="t-rev" aria-selected="false" aria-controls="p-rev">For reviewers</button>
@@ -683,6 +685,7 @@ footer b{color:var(--hero-fg)}
           <label class="drop" id="drop"><input id="f-file" name="file" type="file" accept=".pdf,.doc,.docx"><span id="drop-text"><b>Choose a file</b> or drag it here</span></label></div>
         <div class="f full check"><input type="checkbox" id="f-student" name="student" value="yes"><label for="f-student">The presenting author is a student, and I’d like to be considered for a student award. <span class="opt">In-person presenters only.</span></label></div>
         <div class="f full check"><input type="checkbox" id="f-agree" name="agree" required><label for="f-agree">I confirm that all authors have approved this submission, and that the presenting author will attend the conference, in person or online.</label></div>
+        <div class="f full check"><input type="checkbox" id="f-ai" name="aiConfirm" value="yes" required><label for="f-ai">I confirm that AI tools were used only for language editing, and not to generate any results in this paper. <a href="#ai-policy">AI use policy</a></label></div>
         <div class="hp" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
       </div>
       <p class="f-error" id="f-error" role="alert" hidden></p>
@@ -994,9 +997,9 @@ footer b{color:var(--hero-fg)}
       if((t==="Full paper"||t==="Revised manuscript")&&!f)return fail("Please attach your "+(t==="Full paper"?"paper":"revised manuscript")+".",drop);
       if(f&&!/\.(pdf|docx?)$/i.test(f.name))return fail("Please attach a PDF, DOC or DOCX file.",drop);
       if(f&&f.size>MAXB)return fail("That file is larger than 10 MB. Please compress it or email TELab@uwindsor.ca.",drop);
-      var ag=document.getElementById("f-agree");if(!ag.checked)return fail("Please confirm the statement at the bottom of the form.",ag);
+      var ag=document.getElementById("f-agree");if(!ag.checked)return fail("Please confirm the statement at the bottom of the form.",ag);var ai=document.getElementById("f-ai");if(!ai.checked)return fail("Please confirm the AI use statement at the bottom of the form.",ai);
       if(document.getElementById("f-website").value)return; // bot
-      var data={type:t,title:val("f-title"),name:val("f-name"),email:val("f-email"),affiliation:val("f-aff"),theme:val("f-theme"),coauthors:coText(),coauthorEmails:coRows().map(function(r){return r[2];}).join(", "),manuscriptId:val("f-ms"),abstract:abs.value.trim(),mode:mode(),student:document.getElementById("f-student").checked};
+      var data={type:t,title:val("f-title"),name:val("f-name"),email:val("f-email"),affiliation:val("f-aff"),theme:val("f-theme"),coauthors:coText(),coauthorEmails:coRows().map(function(r){return r[2];}).join(", "),manuscriptId:val("f-ms"),abstract:abs.value.trim(),mode:mode(),student:document.getElementById("f-student").checked,aiConfirm:document.getElementById("f-ai").checked};
       function val(id){return document.getElementById(id).value.trim();}
       btn.disabled=true;btn.textContent="Sending…";
       (f?readFile(f):Promise.resolve(null)).then(function(b64){

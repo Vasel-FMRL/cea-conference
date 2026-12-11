@@ -54,7 +54,7 @@ function doPost(e) {
       ['Submission ID', id], ['Type', d.type], ['Presenting', d.mode || 'In person'], ['Title', d.title], ['Presenting author', d.name],
       ['Email', d.email], ['Affiliation', d.affiliation], ['Theme', d.theme || ''],
       ['Co-authors', d.coauthors || ''], ['Manuscript ID', d.manuscriptId || ''],
-      ['Student award', d.student ? 'Yes' : 'No'], ['File', fileUrl ? fileUrl : 'None']
+      ['Student award', d.student ? 'Yes' : 'No'], ['AI used only for language editing', d.aiConfirm ? 'Confirmed' : 'Not confirmed'], ['File', fileUrl ? fileUrl : 'None']
     ];
     var table = rows.map(function (r) {
       return '<tr><td style="padding:4px 12px 4px 0;color:#555"><b>' + esc_(r[0]) + '</b></td><td>' + esc_(r[1]) + '</td></tr>';
