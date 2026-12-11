@@ -63,7 +63,9 @@ function doPost(e) {
 
     var committeeSubject = '[' + CONFERENCE + '] ' + d.type + ': ' + d.title;
     var authorSubject = CONFERENCE + ': we received your submission (' + id + ')';
-    var authorHtml = '<p>Dear ' + esc_(d.name) + ',</p><p>Thank you for your submission to the Cleaner Earth &amp; Atmosphere Conference. ' +
+    // Confirmation goes to the presenting author and every co-author; replies go to the whole committee.
+    var authorList = authorRecipients_(d);
+    var authorHtml = '<p>Dear ' + esc_(d.name) + (authorList.length > 1 ? ' and co-authors' : '') + ',</p><p>Thank you for your submission to the Cleaner Earth &amp; Atmosphere Conference. ' +
         'Here is a copy for your records. Please quote your submission ID in any correspondence.</p>' + html +
         '<p>Best regards,<br>CEA Organizing Committee<br>TELab@uwindsor.ca</p>';
 
@@ -72,7 +74,7 @@ function doPost(e) {
       var relay = {
         key: key, id: id,
         committeeTo: COMMITTEE.join(';'), committeeSubject: committeeSubject, committeeHtml: html, committeeReplyTo: d.email,
-        authorTo: d.email, authorSubject: authorSubject, authorHtml: authorHtml, authorReplyTo: 'TELab@uwindsor.ca',
+        authorTo: authorList.join(';'), authorSubject: authorSubject, authorHtml: authorHtml, authorReplyTo: COMMITTEE.join(';'),
         hasFile: !!blob
       };
       var atts = [Utilities.newBlob(JSON.stringify(relay), 'application/json', 'relay.json')];
@@ -84,7 +86,7 @@ function doPost(e) {
       var opts = { htmlBody: html, replyTo: d.email, name: CONFERENCE + ' Submissions' };
       if (blob) opts.attachments = [blob];
       MailApp.sendEmail(COMMITTEE.join(','), committeeSubject, 'New submission ' + id, opts);
-      MailApp.sendEmail(d.email, authorSubject, '', { name: CONFERENCE, replyTo: 'TELab@uwindsor.ca', htmlBody: authorHtml });
+      MailApp.sendEmail(authorList.join(','), authorSubject, '', { name: CONFERENCE, replyTo: COMMITTEE.join(','), htmlBody: authorHtml });
     }
 
     return json_({ ok: true, id: id });
@@ -142,6 +144,16 @@ function getSheet_(folder) {
 }
 
 /** Relay key: Script Property RELAY_KEY, or RELAY_KEY_LOCAL from relay-key.js (kept out of git, pushed only with clasp). */
+function authorRecipients_(d) {
+  var re = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/;
+  var seen = {}, out = [];
+  [d.email].concat(String(d.coauthorEmails || '').split(/[,;\s]+/)).forEach(function (e) {
+    e = String(e || '').trim();
+    if (e && re.test(e) && !seen[e.toLowerCase()] && out.length < 20) { seen[e.toLowerCase()] = true; out.push(e); }
+  });
+  return out;
+}
+
 function relayKey_() {
   var k = PropertiesService.getScriptProperties().getProperty('RELAY_KEY');
   if (k) return k;
